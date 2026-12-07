@@ -10,13 +10,27 @@ body { @apply bg-ivory text-ink font-sans antialiased; }
 ::-webkit-scrollbar { width: 10px; }
 ::-webkit-scrollbar-track { background: #F1EADF; }
 ::-webkit-scrollbar-thumb { background: #EA580C; border-radius: 8px; }
+img { max-width: 100%; }
 
 .text-outline { -webkit-text-stroke: 1.5px rgba(14, 14, 14, 0.22); color: transparent; }
 .text-outline-light { -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.28); color: transparent; }
+.text-outline-flame { -webkit-text-stroke: 1.5px rgba(234, 88, 12, 0.35); color: transparent; }
 
+/* ============ Motion system: transform/opacity only, CSS-only ============
+   Nothing is ever hidden waiting for JavaScript: entrance animations run
+   from CSS on load, and scroll reveals use view-timeline so browsers
+   without support (or with JS off) simply show the content as-is. */
 @keyframes rise {
   from { opacity: 0; transform: translateY(28px); }
   to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1); }
 }
 @keyframes floaty {
   0%, 100% { transform: translateY(0); }
@@ -25,15 +39,22 @@ body { @apply bg-ivory text-ink font-sans antialiased; }
 @keyframes gradientX {
   to { background-position: 200% center; }
 }
+@keyframes kenburns {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
 
-/* Hero entrance: staggered, plays once on load. Content is visible by default;
-   animation only adds motion — nothing is hidden when JS is off. */
+/* Hero entrance: staggered, plays once on load */
 .rise { animation: rise .9s cubic-bezier(.22, 1, .36, 1) both; }
 .rise-1 { animation-delay: .05s; }
 .rise-2 { animation-delay: .15s; }
 .rise-3 { animation-delay: .25s; }
 .rise-4 { animation-delay: .35s; }
 .rise-5 { animation-delay: .45s; }
+.rise-6 { animation-delay: .55s; }
+
+/* Staggered grid entrances (delay set inline, capped at 6 steps) */
+.stagger { animation: rise .8s cubic-bezier(.22, 1, .36, 1) both; }
 
 /* Scroll reveal: pure CSS view-timeline. Unsupported browsers show content as-is. */
 .reveal {
@@ -42,7 +63,10 @@ body { @apply bg-ivory text-ink font-sans antialiased; }
   animation-range: entry 0% entry 65%;
 }
 
+.fade-in { animation: fadeIn .5s ease both; }
+.pop-in { animation: popIn .45s cubic-bezier(.22, 1, .36, 1) both; }
 .floaty { animation: floaty 6s ease-in-out infinite; }
+.kenburns { animation: kenburns 14s ease-in-out infinite alternate; }
 
 .text-gradient-anim {
   background: linear-gradient(90deg, #F97316, #EA580C, #F59E0B, #F97316);
@@ -53,11 +77,32 @@ body { @apply bg-ivory text-ink font-sans antialiased; }
   animation: gradientX 6s linear infinite;
 }
 
-.card-lift { transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s cubic-bezier(.22, 1, .36, 1), border-color .35s; }
-.card-lift:hover { transform: translateY(-6px); box-shadow: 0 20px 40px -18px rgba(14, 14, 14, .28); }
+/* ---------- Buttery hover micro-interactions ---------- */
+.card-lift { transition: transform .4s cubic-bezier(.22, 1, .36, 1), box-shadow .4s cubic-bezier(.22, 1, .36, 1), border-color .4s; will-change: transform; }
+.card-lift:hover { transform: translateY(-8px); box-shadow: 0 24px 48px -18px rgba(14, 14, 14, .28); }
+
+.zoom-wrap { overflow: hidden; }
+.zoom-wrap img { transition: transform .8s cubic-bezier(.22, 1, .36, 1); will-change: transform; }
+.zoom-wrap:hover img { transform: scale(1.07); }
+
+.btn-lift { transition: transform .3s cubic-bezier(.22, 1, .36, 1), box-shadow .3s, background-color .3s, color .3s; will-change: transform; }
+.btn-lift:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -12px rgba(234, 88, 12, .45); }
+.btn-lift:active { transform: translateY(0); }
 
 .btn-arrow svg { transition: transform .3s; }
 .btn-arrow:hover svg { transform: translateX(4px); }
+
+/* Filter chips + size selector: smooth state transitions */
+.chip { transition: transform .25s cubic-bezier(.22, 1, .36, 1), background-color .25s, color .25s, border-color .25s, box-shadow .25s; }
+.chip:hover { transform: translateY(-2px); }
+.chip:active { transform: translateY(0) scale(0.97); }
+
+/* ---------- Cart drawer: transform-only slide ---------- */
+.drawer-panel { transition: transform .5s cubic-bezier(.22, 1, .36, 1); will-change: transform; }
+.drawer-overlay { transition: opacity .35s ease; }
+
+/* Marquee: smooth, linear, GPU-friendly */
+.marquee-track { will-change: transform; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }

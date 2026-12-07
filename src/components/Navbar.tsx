@@ -3,7 +3,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
 import { useCart } from "./CartProvider";
-import { SITE } from "@/lib/site";
+import CartDrawer from "./CartDrawer";
+import { SITE, bn } from "@/lib/site";
 
 const LINKS = [
   { href: "/", label: "হোম" },
@@ -14,53 +15,60 @@ const LINKS = [
 ];
 
 export default function Navbar() {
-  const { count } = useCart();
+  const { count, openDrawer } = useCart();
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-50">
-      <div className="bg-flame-600 text-white text-center text-xs sm:text-sm font-semibold tracking-wide px-3 py-2">
-        ঈদ ২০২৬ কালেকশন এখন লাইভ — প্রিমিয়াম পাঞ্জাবি · Elegant Collection
+    <header className="sticky top-0 z-50 w-full">
+      <div className="w-full bg-flame-600 px-3 py-2 text-center text-xs font-semibold tracking-wide text-white sm:text-sm">
+        নতুন কালেকশন এখন লাইভ — প্রিমিয়াম পাঞ্জাবি · এলিগ্যান্ট কালেকশন
       </div>
-      <nav className="bg-ink text-white shadow-lg">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 flex items-center justify-between h-16 sm:h-[72px]">
-          <Link href="/" className="flex items-center gap-3 shrink-0" aria-label="One Way — home">
-            <span className="relative block h-11 w-11 sm:h-12 sm:w-12 overflow-hidden rounded-full ring-2 ring-flame-500/70 bg-black">
-              <Image src="/logo.jpg" alt="One Way logo" fill className="object-cover" sizes="48px" />
+      <nav className="w-full border-b border-white/10 bg-ink text-white shadow-xl shadow-ink/20">
+        <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-2 px-3 sm:h-[72px] sm:gap-3 sm:px-6">
+          <Link href="/" className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-3" aria-label="One Way — হোম">
+            <span className="relative block h-10 w-10 shrink-0 overflow-hidden rounded-full bg-black ring-2 ring-flame-500/70 sm:h-12 sm:w-12">
+              <Image src="/logo.jpg" alt="One Way লোগো" fill className="object-cover" sizes="48px" />
             </span>
-            <span className="leading-none">
-              <span className="block font-display text-2xl sm:text-[28px] font-black tracking-tight">ONE WAY</span>
-              <span className="block text-[10px] sm:text-[11px] tracking-[0.28em] text-flame-400 font-bold mt-1">PREMIUM PANJABI</span>
+            <span className="min-w-0 leading-none">
+              <span className="block truncate font-display text-xl font-black tracking-tight sm:text-[28px]">ONE WAY</span>
+              <span className="mt-1 block text-[9px] font-bold tracking-[0.22em] text-flame-400 sm:text-[11px] sm:tracking-[0.28em]">প্রিমিয়াম পাঞ্জাবি</span>
             </span>
           </Link>
-          <div className="hidden lg:flex items-center gap-8 text-[15px] font-semibold">
+          <div className="hidden items-center gap-8 text-[15px] font-semibold lg:flex">
             {LINKS.map((l) => (
-              <Link key={l.href} href={l.href} className="hover:text-flame-400 transition-colors">{l.label}</Link>
+              <Link key={l.href} href={l.href} className="whitespace-nowrap transition-colors hover:text-flame-400">{l.label}</Link>
             ))}
           </div>
-          <div className="flex items-center gap-2 sm:gap-3">
-            <Link href="/track" className="hidden md:inline-flex text-sm font-semibold hover:text-flame-400 transition-colors">অর্ডার ট্র্যাক</Link>
-            <Link href="/cart" className="relative inline-flex items-center gap-2 rounded-full bg-flame-600 hover:bg-flame-500 transition-colors px-3.5 sm:px-5 py-2.5 text-sm font-bold" aria-label="Cart">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
+            <Link href="/track" className="hidden whitespace-nowrap text-sm font-semibold transition-colors hover:text-flame-400 md:inline-flex">অর্ডার ট্র্যাক</Link>
+            <button
+              onClick={openDrawer}
+              className="btn-lift relative inline-flex items-center gap-2 rounded-full bg-flame-600 px-3 py-2 text-sm font-bold transition-colors hover:bg-flame-500 sm:px-5 sm:py-2.5"
+              aria-label="কার্ট খুলুন"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="8" cy="21" r="1" /><circle cx="19" cy="21" r="1" /><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /></svg>
               <span className="hidden sm:inline">কার্ট</span>
               {count > 0 && (
-                <span className="absolute -top-2 -right-2 flex h-6 min-w-6 items-center justify-center rounded-full bg-gold px-1.5 text-xs font-extrabold text-ink">{count}</span>
+                <span className="absolute -right-2 -top-2 flex h-6 min-w-6 items-center justify-center rounded-full bg-gold px-1.5 text-xs font-extrabold text-ink">{bn(count)}</span>
               )}
-            </Link>
-            <button onClick={() => setOpen(!open)} className="lg:hidden rounded-lg border border-white/20 p-2.5" aria-label="Menu">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            </button>
+            <button onClick={() => setOpen(!open)} className="rounded-lg border border-white/20 p-2 lg:hidden" aria-label="মেনু">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="18" y2="18" /></svg>
             </button>
           </div>
         </div>
         {open && (
-          <div className="lg:hidden border-t border-white/10 px-4 py-3 flex flex-col gap-1 bg-ink">
-            {LINKS.map((l) => (
-              <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="py-2.5 font-semibold hover:text-flame-400">{l.label}</Link>
-            ))}
-            <Link href="/track" onClick={() => setOpen(false)} className="py-2.5 font-semibold hover:text-flame-400">অর্ডার ট্র্যাক</Link>
-            <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="py-2.5 font-semibold text-flame-400">WhatsApp: {SITE.phoneDisplay}</a>
+          <div className="fade-in max-h-[80vh] overflow-y-auto border-t border-white/10 bg-ink px-4 py-3 lg:hidden">
+            <div className="flex flex-col gap-1">
+              {LINKS.map((l) => (
+                <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="py-2.5 font-semibold hover:text-flame-400">{l.label}</Link>
+              ))}
+              <Link href="/track" onClick={() => setOpen(false)} className="py-2.5 font-semibold hover:text-flame-400">অর্ডার ট্র্যাক</Link>
+              <a href={SITE.phoneHref} className="py-2.5 font-semibold text-flame-400">ফোন: {SITE.phoneDisplay}</a>
+            </div>
           </div>
         )}
       </nav>
+      <CartDrawer />
     </header>
   );
 }

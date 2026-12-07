@@ -10,8 +10,8 @@ const config: Config = {
         gold: "#F59E0B",
       },
       fontFamily: {
-        display: ["var(--font-display)", "Georgia", "serif"],
-        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "var(--font-bangla)", "Georgia", "serif"],
+        sans: ["var(--font-bangla)", "var(--font-sans)", "system-ui", "sans-serif"],
         bangla: ["var(--font-bangla)", "var(--font-sans)", "sans-serif"],
       },
       animation: { marquee: "marquee 28s linear infinite" },

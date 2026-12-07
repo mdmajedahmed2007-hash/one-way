@@ -11,8 +11,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const p = getProduct(params.slug);
   if (!p) return { title: "পাঞ্জাবি পাওয়া যায়নি" };
   return {
-    title: `${p.name} — Premium Panjabi`,
-    description: `${p.name} (${p.colour}) — ${COLLECTION_NAME}, One Way, Fulbaria Dhaka.`,
+    title: `${p.name} — প্রিমিয়াম পাঞ্জাবি`,
+    description: `${p.name} (${p.colour}) — ${COLLECTION_NAME}, One Way, ফুলবাড়িয়া ঢাকা।`,
   };
 }
 
