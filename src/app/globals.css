@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --flame: #F97316; --flame-deep: #EA580C; --gold: #F59E0B; }
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+body { @apply bg-ivory text-ink font-sans antialiased; }
+::selection { background: #F97316; color: #fff; }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #F1EADF; }
+::-webkit-scrollbar-thumb { background: #EA580C; border-radius: 8px; }
+
+.text-outline { -webkit-text-stroke: 1.5px rgba(14, 14, 14, 0.22); color: transparent; }
+.text-outline-light { -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.28); color: transparent; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes gradientX {
+  to { background-position: 200% center; }
+}
+
+/* Hero entrance: staggered, plays once on load. Content is visible by default;
+   animation only adds motion — nothing is hidden when JS is off. */
+.rise { animation: rise .9s cubic-bezier(.22, 1, .36, 1) both; }
+.rise-1 { animation-delay: .05s; }
+.rise-2 { animation-delay: .15s; }
+.rise-3 { animation-delay: .25s; }
+.rise-4 { animation-delay: .35s; }
+.rise-5 { animation-delay: .45s; }
+
+/* Scroll reveal: pure CSS view-timeline. Unsupported browsers show content as-is. */
+.reveal {
+  animation: rise .8s cubic-bezier(.22, 1, .36, 1) both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 65%;
+}
+
+.floaty { animation: floaty 6s ease-in-out infinite; }
+
+.text-gradient-anim {
+  background: linear-gradient(90deg, #F97316, #EA580C, #F59E0B, #F97316);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientX 6s linear infinite;
+}
+
+.card-lift { transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s cubic-bezier(.22, 1, .36, 1), border-color .35s; }
+.card-lift:hover { transform: translateY(-6px); box-shadow: 0 20px 40px -18px rgba(14, 14, 14, .28); }
+
+.btn-arrow svg { transition: transform .3s; }
+.btn-arrow:hover svg { transform: translateX(4px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  html { scroll-behavior: auto; }
+}
+input, select, textarea { @apply outline-none; }
+input:focus, select:focus, textarea:focus { border-color: #F97316 !important; box-shadow: 0 0 0 3px rgba(249, 115, 22, .18); }
