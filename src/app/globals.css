@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root { --flame: #F97316; --flame-deep: #EA580C; --gold: #F59E0B; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 html, body { overflow-x: clip; }
 body { @apply bg-ivory text-ink font-sans antialiased; }
 ::selection { background: #F97316; color: #fff; }
@@ -24,6 +24,10 @@ img { max-width: 100%; }
   from { opacity: 0; transform: translateY(28px); }
   to { opacity: 1; transform: translateY(0); }
 }
+@keyframes riseScale {
+  from { opacity: 0; transform: translateY(32px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -43,6 +47,27 @@ img { max-width: 100%; }
   from { transform: scale(1); }
   to { transform: scale(1.06); }
 }
+/* Hero banner card: floats in with a slight settle, then drifts gently forever */
+@keyframes heroCardIn {
+  from { opacity: 0; transform: translateY(44px) scale(.96) rotate(2deg); }
+  to { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+}
+/* Headline lines: masked rise, one line after another */
+@keyframes lineUp {
+  from { opacity: 0; transform: translateY(110%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* Sticky mobile bar slides up from the bottom on load */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(100%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* Soft attention pulse for the cart count badge */
+@keyframes badgePop {
+  0% { transform: scale(.4); }
+  60% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
 
 /* Hero entrance: staggered, plays once on load */
 .rise { animation: rise .9s cubic-bezier(.22, 1, .36, 1) both; }
@@ -53,6 +78,15 @@ img { max-width: 100%; }
 .rise-5 { animation-delay: .45s; }
 .rise-6 { animation-delay: .55s; }
 
+/* Headline line reveal: each line slides up out of its own mask */
+.line-mask { display: block; overflow: hidden; }
+.line-up { display: block; animation: lineUp .9s cubic-bezier(.22, 1, .36, 1) both; }
+.line-up-1 { animation-delay: .1s; }
+.line-up-2 { animation-delay: .28s; }
+
+/* Hero banner card: float-in entrance, then a gentle endless drift */
+.hero-card { animation: heroCardIn 1.1s cubic-bezier(.22, 1, .36, 1) .3s both, floaty 7s ease-in-out 1.6s infinite; will-change: transform; }
+
 /* Staggered grid entrances (delay set inline, capped at 6 steps) */
 .stagger { animation: rise .8s cubic-bezier(.22, 1, .36, 1) both; }
 
@@ -62,11 +96,20 @@ img { max-width: 100%; }
   animation-timeline: view();
   animation-range: entry 0% entry 65%;
 }
+/* Scroll reveal with a soft scale — for feature bands and quote cards */
+.reveal-scale {
+  animation: riseScale .9s cubic-bezier(.22, 1, .36, 1) both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 60%;
+}
 
 .fade-in { animation: fadeIn .5s ease both; }
 .pop-in { animation: popIn .45s cubic-bezier(.22, 1, .36, 1) both; }
 .floaty { animation: floaty 6s ease-in-out infinite; }
+.floaty-slow { animation: floaty 8s ease-in-out infinite; }
 .kenburns { animation: kenburns 14s ease-in-out infinite alternate; }
+.slide-up-bar { animation: slideUp .6s cubic-bezier(.22, 1, .36, 1) .2s both; }
+.badge-pop { animation: badgePop .45s cubic-bezier(.22, 1, .36, 1) both; }
 
 .text-gradient-anim {
   background: linear-gradient(90deg, #F97316, #EA580C, #F59E0B, #F97316);
@@ -80,29 +123,53 @@ img { max-width: 100%; }
 /* ---------- Buttery hover micro-interactions ---------- */
 .card-lift { transition: transform .4s cubic-bezier(.22, 1, .36, 1), box-shadow .4s cubic-bezier(.22, 1, .36, 1), border-color .4s; will-change: transform; }
 .card-lift:hover { transform: translateY(-8px); box-shadow: 0 24px 48px -18px rgba(14, 14, 14, .28); }
+.card-lift:hover img { transform: scale(1.07); }
 
 .zoom-wrap { overflow: hidden; }
 .zoom-wrap img { transition: transform .8s cubic-bezier(.22, 1, .36, 1); will-change: transform; }
 .zoom-wrap:hover img { transform: scale(1.07); }
 
 .btn-lift { transition: transform .3s cubic-bezier(.22, 1, .36, 1), box-shadow .3s, background-color .3s, color .3s; will-change: transform; }
-.btn-lift:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -12px rgba(234, 88, 12, .45); }
-.btn-lift:active { transform: translateY(0); }
+.btn-lift:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 14px 28px -12px rgba(234, 88, 12, .45); }
+.btn-lift:active { transform: translateY(0) scale(.98); }
 
 .btn-arrow svg { transition: transform .3s; }
 .btn-arrow:hover svg { transform: translateX(4px); }
+
+/* Shine sweep across primary CTAs on hover — pure CSS, no JS */
+.btn-shine { position: relative; overflow: hidden; isolation: isolate; }
+.btn-shine::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .35) 50%, transparent 60%);
+  transform: translateX(-130%);
+  transition: transform .7s ease;
+}
+.btn-shine:hover::after { transform: translateX(130%); }
+
+/* Nav links: underline sweeps in from the left */
+.nav-link { position: relative; }
+.nav-link::after {
+  content: ""; position: absolute; left: 0; bottom: -5px; height: 2px; width: 100%;
+  background: #F97316; border-radius: 2px;
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1);
+}
+.nav-link:hover::after { transform: scaleX(1); }
 
 /* Filter chips + size selector: smooth state transitions */
 .chip { transition: transform .25s cubic-bezier(.22, 1, .36, 1), background-color .25s, color .25s, border-color .25s, box-shadow .25s; }
 .chip:hover { transform: translateY(-2px); }
 .chip:active { transform: translateY(0) scale(0.97); }
+/* Selected size pops gently so the tap feels answered */
+.chip[aria-pressed="true"] { animation: badgePop .35s cubic-bezier(.22, 1, .36, 1) both; }
 
 /* ---------- Cart drawer: transform-only slide ---------- */
 .drawer-panel { transition: transform .5s cubic-bezier(.22, 1, .36, 1); will-change: transform; }
 .drawer-overlay { transition: opacity .35s ease; }
 
-/* Marquee: smooth, linear, GPU-friendly */
+/* Marquee: smooth, linear, GPU-friendly — pauses while the reader hovers */
 .marquee-track { will-change: transform; }
+.animate-marquee:hover { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }

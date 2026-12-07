@@ -9,10 +9,10 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const p = getProduct(params.slug);
-  if (!p) return { title: "পাঞ্জাবি পাওয়া যায়নি" };
+  if (!p) return { title: "Panjabi not found" };
   return {
-    title: `${p.name} — প্রিমিয়াম পাঞ্জাবি`,
-    description: `${p.name} (${p.colour}) — ${COLLECTION_NAME}, One Way, ফুলবাড়িয়া ঢাকা।`,
+    title: `${p.name} — Premium Panjabi`,
+    description: `${p.name} (${p.colour}) — ${COLLECTION_NAME}, One Way, Fulbaria Dhaka.`,
   };
 }
 

@@ -14,7 +14,7 @@ export default function WholesalePage() {
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.shop.trim() || !form.owner.trim() || !form.phone.trim()) {
-      setError("দোকানের নাম, আপনার নাম ও ফোন নম্বর — তিনটিই দিতে হবে।");
+      setError("Shop name, your name and phone number — all three are required.");
       return;
     }
     const q: WholesaleInquiry = { id: newInquiryId(), ...form, date: new Date().toISOString() };
@@ -32,27 +32,27 @@ export default function WholesalePage() {
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
       <div className="grid items-start gap-12 lg:grid-cols-2">
         <div className="fade-in">
-          <p className="text-xs font-bold tracking-[0.3em] text-flame-600">পাইকারি</p>
-          <h1 className="mt-3 font-display text-4xl font-black leading-tight sm:text-6xl">দোকানদারদের জন্য <span className="text-gradient-anim">পাইকারি পাঞ্জাবি</span></h1>
+          <p className="text-xs font-bold tracking-[0.3em] text-flame-600">WHOLESALE</p>
+          <h1 className="mt-3 font-display text-4xl font-black leading-tight sm:text-6xl">Wholesale Panjabi <span className="text-gradient-anim">for shop owners</span></h1>
           <p className="mt-5 text-lg leading-relaxed text-ink-muted">
-            আপনার দোকানের জন্য One Way-এর এলিগ্যান্ট কালেকশন বাল্কে নিন — প্রিমিয়াম ফ্যাব্রিক, ১১টি কালার।
+            Stock One Way&apos;s Elegant Collection in bulk for your shop — premium fabric, 11 colours.
           </p>
           <div className="mt-9 space-y-4">
             {[
-              { t: "১১টি কালার", d: "কফি ব্রাউন থেকে ডিপ প্লাম — পুরো রেঞ্জ।" },
-              { t: "প্রিমিয়াম ফ্যাব্রিক", d: "উচ্চ মানের ফ্যাব্রিক — দোকানের গ্রাহকদের জন্য।" },
-              { t: "সরাসরি দোকান থেকে", d: "শপ #৪০, ফুলবাড়িয়া, ঢাকা — দেখে নিতে পারেন।" },
+              { t: "11 Colours", d: "From Coffee Brown to Deep Plum — the full range." },
+              { t: "Premium Fabric", d: "High-quality fabric — for your shop's customers." },
+              { t: "Direct from the Shop", d: "Shop #40, Fulbaria, Dhaka — you can visit and see." },
             ].map((x, i) => (
-              <div key={x.t} className="stagger rounded-[20px] border border-ink/10 bg-white p-5" style={{ animationDelay: `${i * 90}ms` }}>
+              <div key={x.t} className="stagger card-lift rounded-[20px] border border-ink/10 bg-white p-5" style={{ animationDelay: `${i * 90}ms` }}>
                 <h2 className="font-display text-xl font-bold">{x.t}</h2>
                 <p className="mt-1 leading-relaxed text-ink-muted">{x.d}</p>
               </div>
             ))}
           </div>
           <div className="mt-9 rounded-[20px] border border-ink/10 bg-ivory-deep p-5">
-            <p className="font-bold">মনে রাখবেন</p>
+            <p className="font-bold">Please note</p>
             <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-              পাইকারি মূল্য, ন্যূনতম অর্ডার পরিমাণ ও ডেলিভারি — এগুলো এখনো ভেরিফাই করা হয়নি। দোকানে কল করে সরাসরি কথা বলে ঠিক করুন।
+              Wholesale price, minimum order quantity and delivery — these have not been verified yet. Call the shop and agree directly.
             </p>
           </div>
         </div>
@@ -60,60 +60,60 @@ export default function WholesalePage() {
         {done ? (
           <div className="fade-in overflow-visible rounded-[28px] border-2 border-amber-400 bg-amber-50 p-6 sm:p-8 lg:sticky lg:top-36">
             <p className="pop-in flex h-16 w-16 items-center justify-center rounded-full bg-green-100 text-3xl">✓</p>
-            <h2 className="mt-5 font-display text-2xl font-bold">আবেদনটি সংরক্ষিত হয়েছে!</h2>
+            <h2 className="mt-5 font-display text-2xl font-bold">Your request has been saved!</h2>
             <p className="mt-3 leading-relaxed text-amber-900">
-              আপনার আবেদন আইডি: <span className="font-bold">{done.id}</span>
+              Your request ID: <span className="font-bold">{done.id}</span>
             </p>
             <p className="mt-3 text-sm leading-relaxed text-amber-900">
-              এই আবেদনটি এখন শুধু আপনার এই ব্রাউজারে সংরক্ষিত হয়েছে — এটি দোকানে পৌঁছায়নি।
-              পাইকারি মূল্য জানতে দোকানে কল করুন: <a href={SITE.phoneHref} className="font-bold underline">{SITE.phoneDisplay}</a>।
+              This request is now saved only in this browser — it has not reached the shop.
+              To know the wholesale price, call the shop: <a href={SITE.phoneHref} className="font-bold underline">{SITE.phoneDisplay}</a>.
             </p>
             <div className="mt-5 rounded-2xl bg-white p-5 text-sm leading-relaxed">
-              <p><span className="font-bold">দোকান:</span> {done.shop}</p>
-              <p className="mt-1"><span className="font-bold">নাম:</span> {done.owner} · {done.phone}</p>
-              {done.items && <p className="mt-1"><span className="font-bold">যা লাগবে:</span> {done.items}</p>}
+              <p><span className="font-bold">Shop:</span> {done.shop}</p>
+              <p className="mt-1"><span className="font-bold">Name:</span> {done.owner} · {done.phone}</p>
+              {done.items && <p className="mt-1"><span className="font-bold">What you need:</span> {done.items}</p>}
             </div>
-            <button onClick={reset} className="btn-lift mt-6 w-full rounded-full bg-ink py-4 font-bold text-white transition-colors hover:bg-flame-600">আরেকটি আবেদন করুন</button>
+            <button onClick={reset} className="btn-lift mt-6 w-full rounded-full bg-ink py-4 font-bold text-white transition-colors hover:bg-flame-600">Submit another request</button>
           </div>
         ) : (
           <form onSubmit={submit} className="overflow-visible rounded-[28px] bg-ink p-6 text-white sm:p-8 lg:sticky lg:top-36">
-            <h2 className="font-display text-2xl font-bold">পাইকারি অর্ডারের ফর্ম</h2>
-            <p className="mt-2 text-sm leading-relaxed text-white/70">ফর্মটি পূরণ করলে আবেদনটি এই ব্রাউজারেই সংরক্ষিত হবে — দোকানে পৌঁছাবে না।</p>
+            <h2 className="font-display text-2xl font-bold">Wholesale Order Form</h2>
+            <p className="mt-2 text-sm leading-relaxed text-white/70">Fill in the form and the request will be saved in this browser — it will not reach the shop.</p>
             <div className="mt-7 space-y-4">
               <div>
-                <label htmlFor="shop" className="text-sm font-bold">দোকানের নাম *</label>
-                <input id="shop" value={form.shop} onChange={set("shop")} placeholder="যেমন: নিউ ফ্যাশন হাউজ" className="mt-1.5 w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-white placeholder:text-white/40 transition-shadow" />
+                <label htmlFor="shop" className="text-sm font-bold">Shop name *</label>
+                <input id="shop" value={form.shop} onChange={set("shop")} placeholder="e.g. New Fashion House" className="mt-1.5 w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-white placeholder:text-white/40 transition-shadow" />
               </div>
               <div>
-                <label htmlFor="owner" className="text-sm font-bold">আপনার নাম *</label>
-                <input id="owner" value={form.owner} onChange={set("owner")} placeholder="আপনার নাম" className="mt-1.5 w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-white placeholder:text-white/40 transition-shadow" />
+                <label htmlFor="owner" className="text-sm font-bold">Your name *</label>
+                <input id="owner" value={form.owner} onChange={set("owner")} placeholder="Your name" className="mt-1.5 w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-white placeholder:text-white/40 transition-shadow" />
               </div>
               <div>
-                <label htmlFor="phone" className="text-sm font-bold">ফোন নম্বর *</label>
-                <input id="phone" value={form.phone} onChange={set("phone")} placeholder="যেমন: ০১৭১২-৩৪৫৬৭৮" inputMode="tel" className="mt-1.5 w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-white placeholder:text-white/40 transition-shadow" />
+                <label htmlFor="phone" className="text-sm font-bold">Phone number *</label>
+                <input id="phone" value={form.phone} onChange={set("phone")} placeholder="e.g. 01712-345678" inputMode="tel" className="mt-1.5 w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-white placeholder:text-white/40 transition-shadow" />
               </div>
               <div>
-                <label htmlFor="district" className="text-sm font-bold">জেলা / এলাকা</label>
-                <input id="district" value={form.district} onChange={set("district")} placeholder="যেমন: চট্টগ্রাম" className="mt-1.5 w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-white placeholder:text-white/40 transition-shadow" />
+                <label htmlFor="district" className="text-sm font-bold">District / Area</label>
+                <input id="district" value={form.district} onChange={set("district")} placeholder="e.g. Chattogram" className="mt-1.5 w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-white placeholder:text-white/40 transition-shadow" />
               </div>
               <div>
-                <label htmlFor="items" className="text-sm font-bold">কী কী লাগবে (কালার ও পরিমাণ)</label>
-                <textarea id="items" value={form.items} onChange={set("items")} rows={3} placeholder="যেমন: নেভি ব্লু ২০ পিস, অলিভ ১৫ পিস" className="mt-1.5 w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-white placeholder:text-white/40 transition-shadow" />
+                <label htmlFor="items" className="text-sm font-bold">What you need (colours &amp; quantities)</label>
+                <textarea id="items" value={form.items} onChange={set("items")} rows={3} placeholder="e.g. Navy Blue 20 pcs, Olive 15 pcs" className="mt-1.5 w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-white placeholder:text-white/40 transition-shadow" />
               </div>
               <div>
-                <label htmlFor="note" className="text-sm font-bold">নোট (ঐচ্ছিক)</label>
-                <textarea id="note" value={form.note} onChange={set("note")} rows={2} placeholder="অন্য কিছু জানাতে চাইলে" className="mt-1.5 w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-white placeholder:text-white/40 transition-shadow" />
+                <label htmlFor="note" className="text-sm font-bold">Note (optional)</label>
+                <textarea id="note" value={form.note} onChange={set("note")} rows={2} placeholder="Anything else you want to tell us" className="mt-1.5 w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-white placeholder:text-white/40 transition-shadow" />
               </div>
             </div>
             {error && <p className="mt-5 rounded-xl bg-red-500/20 px-4 py-3 text-sm font-semibold text-red-200">{error}</p>}
-            <button type="submit" className="btn-lift mt-7 w-full rounded-full bg-flame-600 py-4 font-bold transition-colors hover:bg-flame-500">পাইকারি আবেদন পাঠান →</button>
-            <p className="mt-4 text-center text-xs leading-relaxed text-white/60">অথবা সরাসরি কল করুন: <a href={SITE.phoneHref} className="font-bold text-white underline">{SITE.phoneDisplay}</a></p>
+            <button type="submit" className="btn-lift btn-shine mt-7 w-full rounded-full bg-flame-600 py-4 font-bold transition-colors hover:bg-flame-500">Send Wholesale Request →</button>
+            <p className="mt-4 text-center text-xs leading-relaxed text-white/60">Or call directly: <a href={SITE.phoneHref} className="font-bold text-white underline">{SITE.phoneDisplay}</a></p>
           </form>
         )}
       </div>
 
       <section className="mt-16">
-        <h2 className="reveal font-display text-2xl font-black">পাইকারিতে পাওয়া যাবে</h2>
+        <h2 className="reveal font-display text-2xl font-black">Available in Wholesale</h2>
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {PRODUCTS.slice(0, 6).map((p, i) => (
             <Link key={p.slug} href={`/product/${p.slug}`} className="stagger card-lift rounded-2xl border border-ink/10 bg-white p-4 text-center" style={{ animationDelay: `${i * 60}ms` }}>

@@ -10,11 +10,10 @@ const config: Config = {
         gold: "#F59E0B",
       },
       fontFamily: {
-        display: ["var(--font-display)", "var(--font-bangla)", "Georgia", "serif"],
-        sans: ["var(--font-bangla)", "var(--font-sans)", "system-ui", "sans-serif"],
-        bangla: ["var(--font-bangla)", "var(--font-sans)", "sans-serif"],
+        display: ["var(--font-display)", "Georgia", "serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
       },
-      animation: { marquee: "marquee 28s linear infinite" },
+      animation: { marquee: "marquee 36s linear infinite" },
       keyframes: {
         marquee: { from: { transform: "translateX(0)" }, to: { transform: "translateX(-50%)" } },
       },

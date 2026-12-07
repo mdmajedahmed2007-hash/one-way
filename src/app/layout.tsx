@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Plus_Jakarta_Sans, Noto_Sans_Bengali } from "next/font/google";
+import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -8,14 +8,13 @@ import { SITE } from "@/lib/site";
 
 const display = Fraunces({ subsets: ["latin"], variable: "--font-display", weight: ["600", "700", "900"], display: "swap" });
 const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-sans", weight: ["400", "600", "700", "800"], display: "swap" });
-const bangla = Noto_Sans_Bengali({ subsets: ["bengali"], variable: "--font-bangla", weight: ["400", "500", "600", "700", "800"], display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "One Way — প্রিমিয়াম পাঞ্জাবি | নতুন কালেকশন, ফুলবাড়িয়া ঢাকা", template: "%s | One Way — প্রিমিয়াম পাঞ্জাবি" },
-  description: "One Way — পুরুষদের প্রিমিয়াম পাঞ্জাবি, এলিগ্যান্ট কালেকশন। পাইকারি + খুচরা, উচ্চ মানের ফ্যাব্রিক। শপ #৪০, ফুলবাড়িয়া, ঢাকা। নতুন কালেকশন এখন লাইভ।",
+  title: { default: "One Way — Premium Panjabi | New Collection, Fulbaria Dhaka", template: "%s | One Way — Premium Panjabi" },
+  description: "One Way — men's premium panjabi, Elegant Collection. Wholesale + retail, high-quality fabric. Shop #40, Fulbaria, Dhaka. New collection now live.",
   openGraph: {
-    title: "One Way — প্রিমিয়াম পাঞ্জাবি | নতুন কালেকশন",
-    description: "দেশি ঐতিহ্যের সাথে আধুনিক ফ্যাশন। ট্রেন্ডি | সিম্পল ও ক্লাসি। পাইকারি + খুচরা — ফুলবাড়িয়া, ঢাকা।",
+    title: "One Way — Premium Panjabi | New Collection",
+    description: "Desi heritage meets modern fashion. Trendy | Simple & Classy. Wholesale + retail — Fulbaria, Dhaka.",
     type: "website",
   },
   icons: { icon: "/logo.jpg" },
@@ -23,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="bn" className={`${display.variable} ${sans.variable} ${bangla.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable}`}>
       <body>
         <CartProvider>
           <Navbar />

@@ -1,19 +1,17 @@
 export const SITE = {
   name: "One Way",
-  tagline: "ট্রেন্ডি | সিম্পল ও ক্লাসি",
-  banglaName: "ওয়ান ওয়ে",
+  tagline: "Trendy | Simple & Classy",
   facebook: "https://www.facebook.com/Onewaybdshop/",
   website: "https://www.onewaybd.com",
-  phoneDisplay: "০১৭৫৫-৯৩৯২১৯",
+  phoneDisplay: "01755-939219",
   phoneHref: "tel:+8801755939219",
-  address: "শপ #৪০, ফুলবাড়িয়া, ঢাকা",
-  followers: "৬৫ হাজার",
-  demoNote: "ডেমো মূল্য",
+  address: "Shop #40, Fulbaria, Dhaka",
+  followers: "65K",
+  demoNote: "Demo price",
 };
 
-const BN_DIGITS = "০১২৩৪৫৬৭৮৯";
-/** Latin digits -> Bangla digits, e.g. bn(40) = "৪০" */
-export const bn = (n: number | string): string => String(n).replace(/\d/g, (d) => BN_DIGITS[+d]);
+/** Western digits, e.g. num(40) = "40" */
+export const num = (n: number | string): string => String(n);
 
 export type Product = {
   slug: string;
@@ -26,24 +24,24 @@ export type Product = {
 };
 
 export const PRODUCTS: Product[] = [
-  { slug: "coffee-brown", name: "কফি ব্রাউন", colour: "কফি ব্রাউন", colourHex: "#5C4033", price: 1650, image: "/products/p01-coffee.jpg" },
-  { slug: "olive", name: "অলিভ", colour: "অলিভ", colourHex: "#6B6B3A", price: 1650, image: "/products/p02-olive.jpg" },
-  { slug: "cream", name: "ক্রিম", colour: "ক্রিম", colourHex: "#EFE6D0", price: 1550, image: "/products/p03-cream.jpg" },
-  { slug: "navy-blue", name: "নেভি ব্লু", colour: "নেভি ব্লু", colourHex: "#1E3A5F", price: 1750, image: "/products/p04-navy.jpg" },
-  { slug: "sky-blue", name: "স্কাই ব্লু", colour: "স্কাই ব্লু", colourHex: "#A8C8D8", price: 1550, image: "/products/p05-sky.jpg" },
-  { slug: "sage-green", name: "সেজ গ্রিন", colour: "সেজ গ্রিন", colourHex: "#8A9A6B", price: 1650, image: "/products/p06-sage.jpg" },
-  { slug: "dusty-mauve", name: "ডাস্টি মভ", colour: "ডাস্টি মভ", colourHex: "#9B7B8C", price: 1750, image: "/products/p07-mauve.jpg" },
-  { slug: "steel-grey", name: "স্টিল গ্রে", colour: "স্টিল গ্রে", colourHex: "#7A8288", price: 1650, image: "/products/p08-steel.jpg" },
-  { slug: "light-ash", name: "লাইট অ্যাশ", colour: "লাইট অ্যাশ", colourHex: "#C9C9C9", price: 1450, image: "/products/p09-ash.jpg" },
-  { slug: "blush-pink", name: "ব্লাশ পিংক", colour: "ব্লাশ পিংক", colourHex: "#E8C4C8", price: 1550, image: "/products/p10-blush.jpg" },
-  { slug: "deep-plum", name: "ডিপ প্লাম", colour: "ডিপ প্লাম", colourHex: "#7B4B6E", price: 1850, image: "/products/p11-plum.jpg", featured: true },
+  { slug: "coffee-brown", name: "Coffee Brown", colour: "Coffee Brown", colourHex: "#5C4033", price: 1650, image: "/products/p01-coffee.jpg" },
+  { slug: "olive", name: "Olive", colour: "Olive", colourHex: "#6B6B3A", price: 1650, image: "/products/p02-olive.jpg" },
+  { slug: "cream", name: "Cream", colour: "Cream", colourHex: "#EFE6D0", price: 1550, image: "/products/p03-cream.jpg" },
+  { slug: "navy-blue", name: "Navy Blue", colour: "Navy Blue", colourHex: "#1E3A5F", price: 1750, image: "/products/p04-navy.jpg" },
+  { slug: "sky-blue", name: "Sky Blue", colour: "Sky Blue", colourHex: "#A8C8D8", price: 1550, image: "/products/p05-sky.jpg" },
+  { slug: "sage-green", name: "Sage Green", colour: "Sage Green", colourHex: "#8A9A6B", price: 1650, image: "/products/p06-sage.jpg" },
+  { slug: "dusty-mauve", name: "Dusty Mauve", colour: "Dusty Mauve", colourHex: "#9B7B8C", price: 1750, image: "/products/p07-mauve.jpg" },
+  { slug: "steel-grey", name: "Steel Grey", colour: "Steel Grey", colourHex: "#7A8288", price: 1650, image: "/products/p08-steel.jpg" },
+  { slug: "light-ash", name: "Light Ash", colour: "Light Ash", colourHex: "#C9C9C9", price: 1450, image: "/products/p09-ash.jpg" },
+  { slug: "blush-pink", name: "Blush Pink", colour: "Blush Pink", colourHex: "#E8C4C8", price: 1550, image: "/products/p10-blush.jpg" },
+  { slug: "deep-plum", name: "Deep Plum", colour: "Deep Plum", colourHex: "#7B4B6E", price: 1850, image: "/products/p11-plum.jpg", featured: true },
 ];
 
 export const SIZES = ["38", "40", "42", "44", "46"]; // demo sizes — only size 40 was seen on a label
-export const COLLECTION_NAME = "প্রিমিয়াম পাঞ্জাবি — এলিগ্যান্ট কালেকশন";
+export const COLLECTION_NAME = "Premium Panjabi — Elegant Collection";
 
-/** Price in Bangla digits, e.g. fmt(1550) = "৳১,৫৫০" */
-export const fmt = (n: number) => `৳${n.toLocaleString("bn-BD")}`;
+/** Price in Western digits, e.g. fmt(1550) = "৳1,550" */
+export const fmt = (n: number) => `৳${n.toLocaleString("en-US")}`;
 
 export type CartItem = { slug: string; size: string; qty: number };
 export type Order = {
