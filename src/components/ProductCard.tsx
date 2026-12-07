@@ -43,14 +43,14 @@ export default function ProductCard({ product, index = 0 }: { product: Product; 
           <h3 className="mt-1.5 font-display text-xl font-bold leading-tight transition-colors hover:text-flame-600">{product.name}</h3>
         </Link>
         <p className="mt-1 text-sm text-ink-muted">Elegant Collection · Sizes {num("38")}–{num("46")}</p>
-        <div className="mt-4 flex items-end justify-between gap-2">
+        <div className="mt-4 flex flex-col items-stretch gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-2">
           <div>
             <p className="text-xl font-extrabold leading-none">{fmt(product.price)}</p>
             <p className="mt-1 text-[11px] font-semibold text-ink-muted">{SITE.demoNote}</p>
           </div>
           <button
             onClick={quickAdd}
-            className={`btn-lift rounded-full px-4 py-2.5 text-sm font-bold text-white transition-colors ${added ? "bg-green-600" : "bg-ink hover:bg-flame-600"}`}
+            className={`btn-lift w-full whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-bold text-white transition-colors sm:w-auto ${added ? "bg-green-600" : "bg-ink hover:bg-flame-600"}`}
           >
             {added ? "✓ Added to Cart" : "Add to Cart"}
           </button>

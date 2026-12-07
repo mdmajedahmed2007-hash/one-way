@@ -72,7 +72,7 @@ export default function ProductDetail({ product, related }: { product: Product; 
           </div>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <button onClick={addToCart} className={`btn-lift btn-shine flex-1 rounded-full py-4 text-base font-bold text-white transition-colors ${added ? "bg-green-600" : "bg-ink hover:bg-flame-600"}`}>
+            <button onClick={addToCart} className={`btn-lift btn-shine flex-1 whitespace-nowrap rounded-full py-4 text-base font-bold text-white transition-colors ${added ? "bg-green-600" : "bg-ink hover:bg-flame-600"}`}>
               {added ? "✓ Added to Cart" : "Add to Cart"}
             </button>
             <Link href="/cart" className="btn-lift flex-1 rounded-full border-2 border-ink py-4 text-center text-base font-bold transition-colors hover:bg-ink hover:text-white">View Cart</Link>
@@ -109,7 +109,7 @@ export default function ProductDetail({ product, related }: { product: Product; 
           <p className="font-extrabold leading-none">{fmt(product.price)}</p>
           <p className="mt-1 text-[11px] text-ink-muted">{product.name} · Size {num(size)}</p>
         </div>
-        <button onClick={addToCart} className={`btn-lift rounded-full px-6 py-3 text-sm font-bold text-white ${added ? "bg-green-600" : "bg-flame-600"}`}>
+        <button onClick={addToCart} className={`btn-lift shrink-0 whitespace-nowrap rounded-full px-6 py-3 text-sm font-bold text-white ${added ? "bg-green-600" : "bg-flame-600"}`}>
           {added ? "✓ Added" : "Add to Cart"}
         </button>
       </div>
